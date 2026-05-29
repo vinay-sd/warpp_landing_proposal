@@ -1,0 +1,32 @@
+.sv-section {
+  overflow: hidden;
+  padding: 0;
+}
+
+.sv-parallax {
+  position: relative;
+  overflow: hidden;
+}
+
+.sv-scroller {
+  display: flex;
+  white-space: nowrap;
+  text-align: center;
+  font-family: 'Archivo Expanded', 'Archivo', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  padding: 1rem 0;
+}
+
+.sv-scroller span {
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .sv-scroller {
+    font-size: 6rem;
+    padding: 1.5rem 0;
+  }
+}

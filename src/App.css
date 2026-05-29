@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,400;125,500;125,600;125,700;125,800;125,900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+body {
+  background: #FAFAFA;
+  color: #1D1D1F;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+::selection {
+  background: rgba(0, 137, 197, 0.12);
+  color: #1D1D1F;
+}
+.font-heading {
+  font-family: 'Archivo Expanded', 'Archivo', sans-serif;
+  font-stretch: expanded;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D2D2D7; border-radius: 2px; }
+
+/* ===== Grain Overlay ===== */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== Preloader ===== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FAFAFA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ===== Ambient Glow ===== */
+.ambient-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,137,197,0.08) 0%, rgba(0,137,197,0.02) 40%, transparent 70%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #0089C5;
+  color: #fff;
+  padding: 15px 36px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.35s ease, background 0.3s ease;
+  will-change: transform;
+}
+.btn-primary:hover {
+  background: #007AB3;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 24px rgba(0,137,197,0.25);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: #0089C5;
+  padding: 15px 36px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  border: 1.5px solid rgba(0,137,197,0.3);
+  border-radius: 980px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+.btn-ghost:hover {
+  background: rgba(0,137,197,0.05);
+  border-color: #0089C5;
+  transform: translateY(-1px) scale(1.02);
+}
+.btn-ghost:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Dark section buttons */
+.section-dark .btn-ghost {
+  color: rgba(255,255,255,0.8);
+  border-color: rgba(255,255,255,0.2);
+}
+.section-dark .btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.05);
+}
+
+/* ===== Stat Number ===== */
+.stat-number {
+  font-family: 'Archivo Expanded', 'Archivo', sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* ===== Light Sweep ===== */
+@keyframes lightSweep {
+  0% { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(200%) skewX(-15deg); }
+}
+.light-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  width: 40%;
+  animation: lightSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ===== Card Elevate ===== */
+.card-elevate {
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+  will-change: transform;
+}
+.card-elevate:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+}
+
+/* ===== Spec Row ===== */
+.spec-row {
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.3s ease;
+}
+.spec-row:hover { background: rgba(0,137,197,0.02); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .btn-primary, .btn-ghost {
+    padding: 13px 28px;
+    font-size: 0.8125rem;
+  }
+}
